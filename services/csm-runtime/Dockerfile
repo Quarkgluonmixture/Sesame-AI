@@ -24,12 +24,14 @@ RUN python3 -m pip install --no-cache-dir --break-system-packages -r /tmp/requir
       --extra-index-url https://download.pytorch.org/whl/cu130 \
       torch==2.11.0+cu130 \
       torchaudio==2.11.0+cu130 \
+      torchcodec==0.11.0+cu130 \
       tokenizers==0.21.0 \
       transformers==4.49.0 \
       huggingface_hub==0.28.1 \
       einops==0.8.1 \
       torchtune==0.4.0 \
       torchao==0.9.0 \
+      bitsandbytes==0.49.2 \
       git+https://github.com/SesameAILabs/silentcipher@master#egg=silentcipher \
     && python3 -m pip install --no-cache-dir --break-system-packages --no-deps moshi==0.2.2
 

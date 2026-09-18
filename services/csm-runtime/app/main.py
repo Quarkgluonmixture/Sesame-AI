@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 import numpy as np
+import soundfile as sf
 import torch
 import torchaudio
 from fastapi import FastAPI, HTTPException, status
@@ -85,8 +86,11 @@ SESSIONS_LOCK = asyncio.Lock()
 
 
 def _load_audio(audio_path: str, target_sample_rate: int) -> torch.Tensor:
-    audio_tensor, sample_rate = torchaudio.load(audio_path)
-    audio_tensor = audio_tensor.squeeze(0)
+    # Use soundfile to avoid runtime dependency on torchcodec/ffmpeg for decode.
+    audio_array, sample_rate = sf.read(audio_path, dtype="float32", always_2d=True)
+    if audio_array.shape[1] > 1:
+        audio_array = audio_array.mean(axis=1, keepdims=True)
+    audio_tensor = torch.from_numpy(audio_array[:, 0])
     return torchaudio.functional.resample(audio_tensor, orig_freq=sample_rate, new_freq=target_sample_rate)
 
 

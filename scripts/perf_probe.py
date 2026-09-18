@@ -27,6 +27,8 @@ def main() -> int:
     parser.add_argument("--host", default="http://127.0.0.1:8000")
     parser.add_argument("--requests", type=int, default=30)
     parser.add_argument("--session-prefix", default="perf-session")
+    parser.add_argument("--max-audio-length-ms", type=int, default=10000)
+    parser.add_argument("--timeout-s", type=int, default=300)
     args = parser.parse_args()
 
     ok = 0
@@ -39,9 +41,9 @@ def main() -> int:
             "session_id": session_id,
             "user_text": f"Please give me one calm productivity tip #{index}.",
             "style": "maya_public_demo",
-            "max_audio_length_ms": 10000,
+            "max_audio_length_ms": args.max_audio_length_ms,
         }
-        status, data = post_json(f"{args.host}/v1/maya/speak", payload)
+        status, data = post_json(f"{args.host}/v1/maya/speak", payload, timeout=args.timeout_s)
         if status != 200:
             print(f"request={index} status={status} fail")
             continue
